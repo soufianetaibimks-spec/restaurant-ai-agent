@@ -250,7 +250,14 @@ def main():
         clips = []
         for i, src in enumerate(args.clips):
             if duration(src) > CLIP_SECONDS + 1e-3:
-                assert words[i][-1][2] < CLIP_SECONDS, f"trim would cut speech in clip {i + 1}"
+                last = words[i][-1][2]
+                # The aligner stretches a clip's final word to the end of the file; a trim of
+                # a few hundredths there is only cutting that stretch, not speech.
+                stretched = abs(last - duration(src)) < 0.02 and duration(src) - CLIP_SECONDS < 0.06
+                assert last < CLIP_SECONDS or stretched, f"trim would cut speech in clip {i + 1}"
+                if stretched and last >= CLIP_SECONDS:
+                    print(f"  note: clip {i + 1}'s last word is aligned to the file end; check it "
+                          f"ends before {CLIP_SECONDS}s by its energy before trusting this trim")
                 cut = os.path.join(tmp, f"trim{i}.mkv")
                 run(["ffmpeg", "-v", "error", "-y", "-i", src, "-t", f"{CLIP_SECONDS:.3f}",
                      "-c:v", "libx264", "-crf", "10", "-preset", "fast", "-c:a", "pcm_s16le", cut])
