@@ -27,6 +27,9 @@ CARDS = [
     (["NO ADDED SUGAR \U0001F34C"], 0.0, 7.85, 76, BOTTOM, 0.0, 0.3),
     (["One bowl · 30 minutes"], 8.15, 15.85, 64, BOTTOM, 0.3, 0.3),
     (["9g protein per brownie \U0001F36B"], 16.15, 24.0, 64, BOTTOM, 0.3, 0.0),
+    # While the flakes are sprinkled (clip 3, 2.8-5.6s = 18.7-21.5s in the video), say
+    # what they are, so viewers of a "no added sugar" video don't read them as sugar.
+    (["Topped with flaky sea salt \U0001F9C2"], 18.75, 21.5, 52, 0.585, 0.25, 0.25),
 ]
 
 if __name__ == "__main__":
